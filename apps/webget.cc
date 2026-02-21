@@ -12,7 +12,19 @@ namespace {
 void get_URL( const string& host, const string& path )
 {
   debug( "Function called: get_URL( \"{}\", \"{}\" )", host, path );
-  debug( "get_URL() function not yet implemented" );
+  const Address addr = Address( host, "http" );
+  TCPSocket sock = TCPSocket();
+  sock.connect( addr );
+  string request = "GET " + path + " HTTP/1.1\r\nHost: " + host + "\r\nConnection: close\r\n\r\n";
+  sock.write_all( request );
+  string response = "";
+  while ( true ) {
+    sock.read( response );
+    if ( sock.eof() == true ) {
+      break;
+    }
+    cout << response;
+  }
 }
 } // namespace
 
